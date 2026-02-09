@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CUIDARE RESIDENCIAL SÊNIOR - Cuidado com Amor em Paulínia, SP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cor-primaria: #2c5f4f;
+            --cor-secundaria: #d4a574;
+            --cor-acento: #8b6f47;
+            --cor-fundo: #fdfbf7;
+            --cor-texto: #2d2d2d;
+            --cor-texto-claro: #5a5a5a;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--cor-primaria) 0%, #3d7a62 100%);
+            padding: 2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: #fff;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            color: var(--cor-secundaria);
+            font-size: 1rem;
+            font-style: italic;
+            margin-top: 0.3rem;
+        }
+
+        .contato-rapido {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .contato-rapido a {
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contato-rapido a:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(to bottom, rgba(44,95,79,0.05) 0%, rgba(253,251,247,1) 100%);
+            padding: 6rem 0 4rem;
+            text-align: center;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--cor-primaria);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            animation: slideUp 0.8s ease-out 0.2s backwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: var(--cor-texto-claro);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            animation: slideUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .hero-destaque {
+            background: linear-gradient(135deg, var(--cor-secundaria) 0%, var(--cor-acento) 100%);
+            color: #fff;
+            padding: 2.5rem 3rem;
+            border-radius: 20px;
+            max-width: 900px;
+            margin: 3rem auto;
+            box-shadow: 0 10px 40px rgba(212,165,116,0.3);
+            animation: slideUp 0.8s ease-out 0.6s backwards;
+        }
+
+        .hero-destaque h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-destaque p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        /* Seções */
+        section {
+            padding: 5rem 0;
+        }
+
+        section:nth-child(even) {
+            background: rgba(44,95,79,0.02);
+        }
+
+        h2.section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--cor-primaria);
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        h2.section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, var(--cor-secundaria), var(--cor-acento));
+            border-radius: 2px;
+        }
+
+        /* Cards de Diferenciais */
+        .diferenciais-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .diferencial-card {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(44,95,79,0.1);
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .diferencial-card:nth-child(1) { animation-delay: 0.1s; }
+        .diferencial-card:nth-child(2) { animation-delay: 0.2s; }
+        .diferencial-card:nth-child(3) { animation-delay: 0.3s; }
+        .diferencial-card:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .diferencial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(44,95,79,0.15);
+        }
+
+        .diferencial-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .diferencial-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--cor-primaria);
+            margin-bottom: 1rem;
+        }
+
+        .diferencial-card p {
+            color: var(--cor-texto-claro);
+            line-height: 1.8;
+        }
+
+        /* Galeria de Imagens */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .galeria-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            aspect-ratio: 4/3;
+            animation: fadeInScale 0.6s ease-out backwards;
+            background: linear-gradient(135deg, #e8f5f0 0%, #d4e8e0 100%);
+        }
+
+        .galeria-item:nth-child(1) { animation-delay: 0.1s; }
+        .galeria-item:nth-child(2) { animation-delay: 0.2s; background: linear-gradient(135deg, #f5f0e8 0%, #e8dfd4 100%); }
+        .galeria-item:nth-child(3) { animation-delay: 0.3s; background: linear-gradient(135deg, #f0e8f5 0%, #e0d4e8 100%); }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .galeria-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .galeria-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(44,95,79,0.95), transparent);
+            color: #fff;
+            padding: 2rem 1.5rem 1.5rem;
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+
+        /* Placeholder para imagens */
+        .img-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--cor-primaria);
+            opacity: 0.3;
+        }
+
+        /* Sobre */
+        .sobre-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .sobre-content p {
+            font-size: 1.2rem;
+            line-height: 2;
+            margin-bottom: 1.5rem;
+            color: var(--cor-texto-claro);
+        }
+
+        .experiencia-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--cor-primaria) 0%, #3d7a62 100%);
+            color: #fff;
+            padding: 1.5rem 3rem;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 2rem 0;
+            box-shadow: 0 6px 25px rgba(44,95,79,0.3);
+        }
+
+        /* Localização */
+        .localizacao-info {
+            background: #fff;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            max-width: 700px;
+            margin: 2rem auto;
+            text-align: center;
+        }
+
+        .localizacao-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--cor-primaria);
+            margin-bottom: 1.5rem;
+        }
+
+        .localizacao-info p {
+            font-size: 1.2rem;
+            color: var(--cor-texto-claro);
+            line-height: 1.8;
+        }
+
+        .destaque-demanda {
+            background: linear-gradient(135deg, rgba(212,165,116,0.1) 0%, rgba(139,111,71,0.1) 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            border-left: 4px solid var(--cor-secundaria);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--cor-primaria) 0%, #3d7a62 100%);
+            color: #fff;
+            text-align: center;
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: #fff;
+        }
+
+        .btn-whatsapp:hover {
+            background: #1fb954;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(37,211,102,0.4);
+        }
+
+        .btn-email {
+            background: #fff;
+            color: var(--cor-primaria);
+        }
+
+        .btn-email:hover {
+            background: var(--cor-secundaria);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212,165,116,0.4);
+        }
+
+        /* Lista de Espera */
+        .lista-espera {
+            background: linear-gradient(135deg, rgba(212,165,116,0.15) 0%, rgba(139,111,71,0.15) 100%);
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 800px;
+            margin: 4rem auto 0;
+            border: 2px solid var(--cor-secundaria);
+        }
+
+        .lista-espera h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--cor-primaria);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .lista-espera ul {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .lista-espera li {
+            padding: 1rem 0 1rem 2.5rem;
+            position: relative;
+            font-size: 1.1rem;
+            color: var(--cor-texto);
+        }
+
+        .lista-espera li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--cor-primaria);
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--cor-primaria);
+            color: #fff;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .footer-contatos {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .footer-contatos a {
+            color: var(--cor-secundaria);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .footer-contatos a:hover {
+            color: #fff;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8rem; }
+            .hero h2 { font-size: 2.2rem; }
+            .hero-subtitle { font-size: 1.1rem; }
+            h2.section-title { font-size: 2rem; }
+            .cta-section h2 { font-size: 2.2rem; }
+            .diferenciais-grid { grid-template-columns: 1fr; }
+            .galeria { grid-template-columns: 1fr; }
+        }
+
+        /* Animação de pulso para CTAs */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        .btn-whatsapp {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .btn-whatsapp:hover {
+            animation: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div>
+                    <h1>CUIDARE RESIDENCIAL SÊNIOR</h1>
+                    <p class="tagline">Cuidado com amor, carinho e dignidade</p>
+                </div>
+                <div class="contato-rapido">
+                    <a href="#contato">📞 Entre em Contato</a>
+                    <a href="#reserva">📝 Reserve sua Vaga</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h2>Um Lar com Amor e Cuidado<br>para Quem Você Mais Ama</h2>
+            <p class="hero-subtitle">
+                Em Paulínia, SP, estamos construindo mais do que uma casa de repouso.<br>
+                Estamos criando um verdadeiro lar onde cada idoso é tratado com o amor e o respeito que merece.
+            </p>
+            <div class="hero-destaque">
+                <h3>💛 Nosso Diferencial</h3>
+                <p>
+                    Tratamento humano e personalizado, com muito amor, carinho e dedicação. 
+                    Não somos apenas uma instituição — somos uma família que cuida da sua família 
+                    com a experiência de quem sabe o que realmente importa.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="diferenciais">
+        <div class="container">
+            <h2 class="section-title">Por Que Escolher o CUIDARE?</h2>
+            <div class="diferenciais-grid">
+                <div class="diferencial-card">
+                    <div class="diferencial-icon">💝</div>
+                    <h3>Cuidado Humanizado</h3>
+                    <p>
+                        Cada residente é tratado como parte da nossa família, com atenção individualizada, 
+                        carinho genuíno e respeito à sua história e personalidade.
+                    </p>
+                </div>
+                <div class="diferencial-card">
+                    <div class="diferencial-icon">👩‍⚕️</div>
+                    <h3>15 Anos de Experiência</h3>
+                    <p>
+                        Nossa equipe possui 15 anos de experiência dedicada ao cuidado de idosos, 
+                        garantindo excelência, segurança e profissionalismo em cada detalhe.
+                    </p>
+                </div>
+                <div class="diferencial-card">
+                    <div class="diferencial-icon">🏡</div>
+                    <h3>Ambiente Acolhedor</h3>
+                    <p>
+                        Acomodações limpas, arejadas, bem iluminadas e aconchegantes. Um espaço 
+                        pensado para proporcionar conforto, bem-estar e qualidade de vida.
+                    </p>
+                </div>
+                <div class="diferencial-card">
+                    <div class="diferencial-icon">🌿</div>
+                    <h3>Localização Privilegiada</h3>
+                    <p>
+                        Localizado em Paulínia, uma localização estratégica e de fácil acesso, 
+                        oferecendo tranquilidade e proximidade para familiares.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria">
+        <div class="container">
+            <h2 class="section-title">Conheça Nosso Espaço</h2>
+            <div class="galeria">
+                <div class="galeria-item">
+                    <img src="quarto.png" alt="Quarto aconchegante e bem iluminado" loading="lazy">
+                    <div class="galeria-caption">
+                        Acomodações confortáveis e bem iluminadas
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="cuidadora.jpg" alt="Cuidadora com idosa sorrindo" loading="lazy">
+                    <div class="galeria-caption">
+                        Cuidado com amor e atenção personalizada
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="cuidado-maos.jpg" alt="Cuidado humanizado e atencioso" loading="lazy">
+                    <div class="galeria-caption">
+                        Carinho e dedicação em cada gesto
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre">
+        <div class="container">
+            <h2 class="section-title">Sobre Nós</h2>
+            <div class="sobre-content">
+                <p>
+                    O <strong>CUIDARE RESIDENCIAL SÊNIOR</strong> nasceu do sonho de oferecer aos idosos de Paulínia 
+                    e região um lugar onde eles possam viver com dignidade, alegria e todo o amor que merecem.
+                </p>
+                <p>
+                    Com <strong>15 anos de experiência</strong> dedicada ao cuidado de idosos, nossa equipe 
+                    compreende profundamente as necessidades, os desafios e as alegrias dessa fase da vida.
+                </p>
+                <div class="experiencia-badge">
+                    ⭐ 15 Anos de Experiência e Dedicação
+                </div>
+                <p>
+                    Estamos em fase inicial de captação de interessados, e em breve abriremos as portas 
+                    da nossa residência — um espaço cuidadosamente preparado para proporcionar conforto, 
+                    segurança e, acima de tudo, um ambiente repleto de afeto.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="localizacao">
+        <div class="container">
+            <h2 class="section-title">Localização</h2>
+            <div class="localizacao-info">
+                <h3>📍 Paulínia, São Paulo</h3>
+                <p>
+                    Nosso residencial estará localizado em <strong>Paulínia</strong>, interior de São Paulo, 
+                    uma localização estratégica e de fácil acesso.
+                </p>
+                <div class="destaque-demanda">
+                    <p><strong>Por que Paulínia?</strong></p>
+                    <p>
+                        Nossa instituição nasce para suprir a crescente demanda em Paulínia por uma casa 
+                        que realmente entende as necessidades e preocupações da família. Estamos comprometidos 
+                        em oferecer um serviço que vai além do cuidado técnico — oferecemos acolhimento genuíno.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="cta-section">
+        <div class="container">
+            <h2>Reserve uma Vaga para Seu Ente Querido</h2>
+            <p>
+                Estamos formando nossa lista de espera para o início das atividades. 
+                Entre em contato conosco e garanta uma vaga neste espaço de cuidado e amor.
+            </p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/5519997823621?text=Olá!%20Gostaria%20de%20mais%20informações%20sobre%20o%20Residencial%20Acolher%20%26%20Viver" class="btn btn-whatsapp" target="_blank">
+                    📱 WhatsApp
+                </a>
+                <a href="/cdn-cgi/l/email-protection#83f1ece7f1eae4f6e6f0eff6e0eae2ede6b2b0c3e4eee2eaefade0eceebcf0f6e1e9e6e0f7becaede5ecf1eee240244036e6f0a3f0ece1f1e6a3f5e2e4e2a5e1ece7fabeccef4022afa3e4ecf0f7e2f1eae2a3e7e6a3f1e6e0e6e1e6f1a3eee2eaf0a3eaede5ecf1eee240244036e6f0a3f0ece1f1e6a3e2f0a3f5e2e4e2f0a3edeca3d1e6f0eae7e6ede0eae2efa3c2e0ecefebe6f1a3a6b1b5a3d5eaf5e6f1ad" class="btn btn-email">
+                    ✉️ E-mail
+                </a>
+            </div>
+
+            <div class="lista-espera" id="reserva">
+                <h3>Como Funciona a Lista de Espera?</h3>
+                <ul>
+                    <li>Entre em contato conosco via WhatsApp ou e-mail</li>
+                    <li>Converse com nossa equipe e tire todas as suas dúvidas</li>
+                    <li>Receba informações detalhadas sobre nossos serviços e valores</li>
+                    <li>Cadastre-se na lista de espera sem compromisso</li>
+                    <li>Seja avisado em primeira mão quando iniciarmos as atividades</li>
+                </ul>
+                <p style="text-align: center; margin-top: 2rem; font-size: 1.1rem; font-weight: 500;">
+                    💬 <strong>Contato Prioritário:</strong><br>
+                    WhatsApp: <a href="https://wa.me/5519997823621" style="color: var(--cor-primaria); text-decoration: none; font-weight: 600;">(19) 99782-3621</a><br>
+                    E-mail: <a href="/cdn-cgi/l/email-protection#a4d6cbc0d6cdc3d1c1d7c8d1c7cdc5cac19597e4c3c9c5cdc88ac7cbc9" style="color: var(--cor-primaria); text-decoration: none; font-weight: 600;"><span class="__cf_email__" data-cfemail="42302d26302b253727312e37212b232c27737102252f232b2e6c212d2f">[email&#160;protected]</span></a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p><strong>CUIDARE RESIDENCIAL SÊNIOR</strong></p>
+            <p>Paulínia, São Paulo - Brasil</p>
+            <p>Cuidado com amor, carinho e dignidade desde 2010</p>
+            <div class="footer-contatos">
+                <a href="https://wa.me/5519997823621" target="_blank">
